@@ -1,8 +1,16 @@
+### Maven ###
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+
+### Spring Boot ###
+# Evitar subir credenciales de base de datos
+application-local.properties
+application-prod.properties
+application-secret.properties
+*.env
 
 ### STS ###
 .apt_generated
@@ -14,7 +22,7 @@ target/
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -31,3 +39,18 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+### Logs ###
+*.log
+logs/
+
+### Empaquetado ###
+*.war
+*.jar
+!.mvn/wrapper/MavenWrapperDownloader.java

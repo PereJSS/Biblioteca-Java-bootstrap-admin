@@ -1,99 +1,132 @@
- # API BLIBLIOTECA
+# Biblioteca API
 
-ESTA API permite gestionar una coleccion de libros.
-A continuacion se describen los endpoints disponibles.
+API REST para gestionar una colección de libros y autores, desarrollada con **Spring Boot 4** y **Java 21**.
+
+## Tecnologías
+
+| Tecnología | Versión |
+|---|---|
+| Java | 21 LTS |
+| Spring Boot | 4.0.6 |
+| Spring Data JPA | (incluido) |
+| MySQL | 8+ |
+| Lombok | (incluido) |
+| Maven | 3.9.14 (wrapper) |
+
+---
+
+## Requisitos previos
+
+- JDK 21 o superior
+- MySQL 8+
+- Maven 3.9+ (o usar el wrapper incluido `./mvnw`)
+
+---
+
+## Configuración
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/PereJSS/Biblioteca-Java-bootstrap-admin.git
+   cd Biblioteca-Java-bootstrap-admin
+   ```
+
+2. Crea la base de datos en MySQL:
+   ```sql
+   CREATE DATABASE biblioteca_db;
+   ```
+
+3. Configura las credenciales en `src/main/resources/application.properties`:
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/biblioteca_db
+   spring.datasource.username=tu_usuario
+   spring.datasource.password=tu_contraseña
+   ```
+
+4. Ejecuta la aplicación:
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+La API quedará disponible en `http://localhost:8080`.
+
+---
 
 ## Endpoints
 
-### Obtener todos los libros
+### Libros
 
-#### GET "/api/libros"
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/libros` | Devuelve todos los libros |
+| `GET` | `/api/libros/{id}` | Devuelve un libro por ID (404 si no existe) |
+| `GET` | `/api/libros/autor/{idAutor}` | Devuelve los libros de un autor |
+| `GET` | `/api/libros/categorias` | Devuelve las categorías distintas |
+| `POST` | `/api/libros` | Crea un nuevo libro |
+| `PUT` | `/api/libros/{id}` | Actualiza un libro existente (404 si no existe) |
+| `DELETE` | `/api/libros/{id}` | Elimina un libro (204 No Content) |
 
-**Descripcion:** Devuelve una lista de todos los libros.
+#### Ejemplo de cuerpo — `POST /api/libros`
 
-**Respuesta Exitosa:**
-- **Codigo:** 200 OK.
-- **Cuerpo:** Array de objetos Libro.
-- - Ejemplo de Respuesta:
-    ```json
-[
+```json
 {
-"id": 1,
-"titulo": "Cien años de soledad",
-"categoria": "novela",
-"disponible": true,
-"autor": {
-"id": 1,
-"nombre": "Gabriel García Márquez",
-"pais": "Colombia"
+  "titulo": "Cien años de soledad",
+  "categoria": "novela",
+  "disponible": true,
+  "autor": {
+    "id": 1
+  }
 }
-}
-]
-  ```
+```
 
-### Obtener un Libro por ID
+---
 
-#### GET `/api/libros/{id}`
+### Autores
 
-**Descripción:** Devuelve un libro específico basado en el ID proporcionado.
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/autores` | Devuelve todos los autores |
 
-**Parámetros:**
+#### Ejemplo de respuesta
 
-- **Path Variable:** `id` (Long) - ID del libro
-
-**Respuesta Exitosa:**
-
-- **Código:** 200 OK
-- **Cuerpo:** Objeto Libro
-
-**Respuesta en caso de no encontrar el libro:**
-
-- **Código:** 404 Not Found
-
-
-### Crear un Nuevo Libro
-
-#### POST `/api/libros`
-**Descripción:** Guarda Libro en Base de datos.
-
-**Cuerpo de la Solicitud:**
-
-- **Tipo:** JSON
-- **Ejemplo:**   
-- ```json
- 
+```json
+[
   {
     "id": 1,
-    "titulo": "Cien años de soledad",
-    "categoria": "novela",
-    "disponible": true,
-    "autor": {
-        "id": 1
-    }
+    "nombre": "Gabriel García Márquez",
+    "pais": "Colombia"
   }
-    ```
+]
+```
 
-**Respuesta Exitosa:**
+---
 
-- **Código:** 200 OK
-- **Cuerpo:** Objeto Libro
+## Tests
 
-### Obtener todos los Autores
+```bash
+./mvnw test
+```
 
-#### GET `/api/autores`
+Los tests usan H2 en memoria; no se necesita MySQL para ejecutarlos.
 
-**Descripción:** Devuelve una lista de todos los autores.
+---
 
-**Respuesta Exitosa:**
-- **Código:** 200 OK.
-- **Cuerpo:** Array de Objetos Autor
+## Estructura del proyecto
 
-- Ejemplo de Respuesta:
-    ```json
-  [
-     {
-       "id": 1,
-        "nombre": "Gabriel García Márquez",
-        "pais": "Colombia"
-      }
-  ]
+```
+src/
+├── main/
+│   ├── java/com/example/biblioteca/
+│   │   ├── controller/      # LibroController, AutorController
+│   │   ├── entities/        # Libro, Autor
+│   │   ├── repository/      # LibroRepository, AutorRepository
+│   │   └── services/        # LibroService, AutorService
+│   └── resources/
+│       ├── application.properties
+│       └── static/          # Frontend estático (HTML/CSS/JS)
+└── test/
+    ├── java/                # Tests unitarios (JUnit 5 + Mockito)
+    └── resources/
+        └── application.properties  # Configuración H2 para tests
+```
+
